@@ -443,7 +443,7 @@ button { font: inherit; color: inherit; }
   <div class="panel__bar">
     <div class="panel__nav">
       <button type="button" class="iconbtn" id="pPrev">‹</button>
-      <span id="pCount">1 / 11</span>
+      <span id="pCount">1 / 12</span>
       <button type="button" class="iconbtn" id="pNext">›</button>
     </div>
     <button type="button" class="iconbtn" id="pClose">✕</button>
@@ -472,7 +472,7 @@ button { font: inherit; color: inherit; }
       <li>TypeScript</li><li>React</li><li>JavaScript</li><li>Rust</li><li>Tauri</li><li>C#</li><li>WPF</li><li>C++</li><li>Python</li><li>Arduino / ESP32</li>
     </ul>
     <dl class="facts">
-      <div><dt id="fProjects"></dt><dd id="fProjectsN">11</dd></div>
+      <div><dt id="fProjects"></dt><dd id="fProjectsN">12</dd></div>
       <div><dt id="fSites"></dt><dd>7</dd></div>
       <div><dt id="fLangs"></dt><dd>4</dd></div>
     </dl>
@@ -513,6 +513,7 @@ button { font: inherit; color: inherit; }
       <li><a href="https://github.com/Cafu1107/DeleteSpace">DeleteSpace</a>: strip spaces from a text file.</li>
       <li><a href="https://github.com/Cafu1107/itumtal">İTÜ MTAL</a>: school website with visit booking.</li>
       <li><a href="https://github.com/Cafu1107/Rebornix">Rebornix</a>: back up before a Windows reinstall, restore after.</li>
+      <li><a href="https://github.com/Cafu1107/trim-browser">Trim</a>: my own desktop browser.</li>
     </ul>
   </div>
 </noscript>
@@ -523,6 +524,11 @@ button { font: inherit; color: inherit; }
   const GH = 'https://github.com/Cafu1107/';
   // x/y = position in the room (percent of the picture); order here = left-to-right on screen
   const PROJECTS = [
+    { id: 'trim', name: 'Trim', mono: 'TR', c: '#202124', on: '#fff', x: 9, y: 28, tilt: 4,
+      site: 'https://cafu1107.github.io/trim-browser/', dl: GH + 'trim-browser/releases/latest', repo: 'trim-browser', shot: 'trim',
+      tags: ['JavaScript', 'Electron', 'Chromium', 'GPL-3.0'],
+      tr: { tag: 'Kendi masaüstü tarayıcım', desc: 'Windows için sade bir tarayıcı: yerleşik reklam engelleme, uyuyan sekmeler, dikey sekmeler, bölünmüş görünüm ve okuma modu. Chrome eklentileri kurulur, Netflix ve Spotify da oynar.' },
+      en: { tag: 'My own desktop browser', desc: 'A lean browser for Windows with built-in ad blocking, sleeping tabs, vertical tabs, split view and reader mode. Chrome extensions install, and Netflix and Spotify play.' } },
     { id: 'kadraj', name: 'Kadraj', mono: 'KA', c: '#ff5a5f', x: 20, y: 55, tilt: -6,
       site: 'https://cafu1107.github.io/kadraj/', dl: GH + 'kadraj/releases/latest', repo: 'kadraj', shot: 'kadraj',
       tags: ['C#', '.NET 9', 'WPF', 'C++', 'Media Foundation', 'ONNX Runtime'],
