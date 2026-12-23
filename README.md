@@ -35,18 +35,21 @@ On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. 
 
 | | |
 |---|---|
-| 🎮 **10 cartridges** | One per public project: Kadraj, OpenGlide, Pota, Sunseat, Skorboard, Komponent Depo, İTÜ MTAL, Rebornix, Wifi and DeleteSpace. |
-| 🤖 **Piko** | Blinks, waves hello, follows the cartridge you point at, reacts when you poke him and suggests a project if you go quiet. |
+| 🎮 **15 cartridges** | Each project has its own icon, and the starred ones are my favourites: Trim, Köprü, Kadraj and Pota. |
+| 🕹️ **The arcade works** | Click the cabinet to play *Cartridge Rain*: catch the falling projects, dodge the bugs, beat your best score. |
+| 🌙 **Day and night** | The room follows your clock. Click the hanging lamp to switch, and the round window to change the weather. |
+| 🤖 **Piko** | Blinks, waves hello, follows the cartridge you point at, reacts when you poke him and suggests a project if you go quiet. There is a crown for playing every cartridge. |
+| 🎄 **New Year** | From December 15 to January 6 the room gets a tree, coloured lights and presents, and Piko wears a hat. |
 | 🔊 **Sound** | Every blip, click and boot jingle is synthesized live with the Web Audio API. There are no audio files, and the mute button remembers your choice. |
-| ⭐ **Progress** | Cartridges you have played get a star sticker, and the dialog box counts how many you have seen. |
-| 🌍 **Two languages** | English and Turkish, picked from your browser and switchable in the top bar. |
+| ⭐ **Progress** | The dialog box counts how many cartridges you have played. |
+| 🌍 **Two languages** | English by default, Turkish with one click in the top bar. |
 | ♿ **Accessible** | Full keyboard play, labelled controls and a spoken dialog for screen readers. With reduced motion turned on, the animations are skipped. |
 
 ## Screenshots
 
-| Project card | All projects | Phone |
-|---|---|---|
-| <img src="docs/screenshots/card.jpg" alt="Pota's project card open next to Piko"> | <img src="docs/screenshots/list.jpg" alt="The All projects list with links for every project"> | <img src="docs/screenshots/phone.jpg" width="220" alt="The room on a phone, with the cartridge shelf above the dialog box"> |
+| Project card | Night | Arcade | Phone |
+|---|---|---|---|
+| <img src="docs/screenshots/card.jpg" alt="Pota's project card open next to Piko"> | <img src="docs/screenshots/night.jpg" alt="The room at night with the lamps on"> | <img src="docs/screenshots/arcade.jpg" alt="Piko catching cartridges in the arcade game"> | <img src="docs/screenshots/phone.jpg" width="220" alt="The room on a phone, with the cartridge shelf above the dialog box"> |
 
 ## How it's made
 
@@ -64,7 +67,7 @@ sh index-olustur.sh          # rebuild index.html after editing portfolyo.html
 python -m http.server 8000   # then open http://localhost:8000
 ```
 
-To add a project, add an entry to the `PROJECTS` array in `portfolyo.html` (name, two-letter monogram, colour, position in the room, English and Turkish text, links) and put a 1000×625 screenshot in `gorseller/`.
+To add a project, add an entry to the `PROJECTS` array in `portfolyo.html` (name, category, colour, position in the room, English and Turkish text, links), a 24×24 icon path to `ICON`, and put a 1000×625 screenshot in `gorseller/`.
 
 </details>
 
@@ -90,11 +93,14 @@ Telefonda kartuşlar kaydırılabilir bir rafta durur; birine dokunman yeterli. 
 
 ### Odada neler var
 
-- 🎮 **10 kartuş:** Kadraj, OpenGlide, Pota, Sunseat, Skorboard, Komponent Depo, İTÜ MTAL, Rebornix, Wifi ve DeleteSpace.
-- 🤖 **Piko:** Göz kırpar, el sallar, gösterdiğin kartuşa bakar, dürtünce tepki verir, bir süre bir şey yapmazsan sana proje önerir.
+- 🎮 **15 kartuş:** Her projenin kendi ikonu var. Yıldızlı olanlar favorilerim: Trim, Köprü, Kadraj ve Pota.
+- 🕹️ **Atari çalışıyor:** Makineye tıkla, *Kartuş Yağmuru* oyna: düşen projeleri yakala, böceklerden kaç, rekorunu geç.
+- 🌙 **Gece ve gündüz:** Oda saatine göre açılır. Asılı lambaya tıklayınca gece ya da gündüz olur, yuvarlak pencereye tıklayınca hava değişir.
+- 🤖 **Piko:** Göz kırpar, el sallar, gösterdiğin kartuşa bakar, dürtünce tepki verir, bir süre bir şey yapmazsan sana proje önerir. Bütün kartuşları oynayana taç var.
+- 🎄 **Yılbaşı:** 15 Aralık – 6 Ocak arasında odaya çam ağacı, renkli ışıklar ve hediyeler gelir, Piko şapka takar.
 - 🔊 **Ses:** Bütün sesler Web Audio API ile anında üretilir, hiç ses dosyası yok. Sesi kapatma tercihin hatırlanır.
-- ⭐ **İlerleme:** Oynadığın kartuşlara yıldız çıkartması yapışır, konuşma kutusu kaç tanesini gördüğünü sayar.
-- 🌍 **İki dil:** İngilizce ve Türkçe; tarayıcının diline göre açılır, üst çubuktan değiştirilir.
+- ⭐ **İlerleme:** Konuşma kutusu kaç kartuş oynadığını sayar.
+- 🌍 **İki dil:** İngilizce açılır, üst çubuktan Türkçeye geçilir.
 - ♿ **Erişilebilir:** Tamamen klavyeyle oynanır, ekran okuyucular için etiketler ve sesli okunan konuşma kutusu var. Azaltılmış hareket ayarı açıksa animasyonlar atlanır.
 
 ### Nasıl yapıldı
