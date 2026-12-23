@@ -2,7 +2,7 @@
 # portfolyo.html (artifact kaynağı) -> index.html (GitHub Pages için tam sayfa)
 # portfolyo.html'nin başındaki <title> ve description satırları burada <head>'e taşınır.
 cd "$(dirname "$0")" || exit 1
-URL="https://cafu1107.github.io/"
+URL="https://cankaragoz11.github.io/"
 DESC="Cafu's projects as game cartridges in a cartoon treehouse. Pick one and Piko, a little handheld console, plugs it in."
 {
   cat <<HEAD

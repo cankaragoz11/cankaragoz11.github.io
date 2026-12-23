@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cafu1107.github.io"><img src="docs/demo.gif" width="100%" alt="Piko the handheld console catches the Pota cartridge, plugs it in, and the project card opens"></a>
+  <a href="https://cankaragoz11.github.io"><img src="docs/demo.gif" width="100%" alt="Piko the handheld console catches the Pota cartridge, plugs it in, and the project card opens"></a>
 </p>
 
 <h1 align="center">Cafu's Room</h1>
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://cafu1107.github.io"><img src="https://img.shields.io/badge/%E2%96%B6%20Play-cafu1107.github.io-a9b3f5?style=for-the-badge&labelColor=2b1a10" alt="Play at cafu1107.github.io"></a>
+  <a href="https://cankaragoz11.github.io"><img src="https://img.shields.io/badge/%E2%96%B6%20Play-cankaragoz11.github.io-a9b3f5?style=for-the-badge&labelColor=2b1a10" alt="Play at cankaragoz11.github.io"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/license/Cafu1107/Cafu1107.github.io?style=flat-square" alt="MIT license">
+  <img src="https://img.shields.io/github/license/cankaragoz11/cankaragoz11.github.io?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/HTML%20%2B%20CSS%20%2B%20JS-no%20framework-e34f26?style=flat-square" alt="HTML, CSS and JavaScript, no framework">
   <img src="https://img.shields.io/badge/build%20step-none-2b1a10?style=flat-square" alt="No build step">
   <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20TR-a9b3f5?style=flat-square" alt="English and Turkish">
@@ -61,8 +61,8 @@ On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. 
 <summary><b>For developers</b></summary>
 
 ```sh
-git clone https://github.com/Cafu1107/Cafu1107.github.io
-cd Cafu1107.github.io
+git clone https://github.com/cankaragoz11/cankaragoz11.github.io
+cd cankaragoz11.github.io
 sh index-olustur.sh          # rebuild index.html after editing portfolyo.html
 python -m http.server 8000   # then open http://localhost:8000
 ```
@@ -81,7 +81,7 @@ The code is [MIT](LICENSE). The room illustration was made for this site.
 
 **Cafu'nun Odası**, portfolyomun küçük bir oyun hâli. Her proje, çizgi film tarzı bir ağaç evde duran bir kartuş. Yüzü olan bir el konsolu olan Piko kartuşu takıyor ve projenin ne yaptığını gösteriyor.
 
-**[cafu1107.github.io adresinden oyna →](https://cafu1107.github.io)**
+**[cankaragoz11.github.io adresinden oyna →](https://cankaragoz11.github.io)**
 
 ### Nasıl oynanır
 
