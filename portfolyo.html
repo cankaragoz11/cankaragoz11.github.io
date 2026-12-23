@@ -1216,7 +1216,7 @@ button { font: inherit; color: inherit; }
   const now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
   const noel = md >= 1215 || md <= 106;   // Dec 15 - Jan 6: tree, lights and the hat
   const winter = md >= 1201 || md < 301;
-  let night = now.getHours() >= 18 || now.getHours() < 7, wx = winter ? 'snow' : 'clear';
+  let night = false, wx = winter ? 'snow' : 'clear';
   function dress() {
     $('hat').style.display = noel ? '' : 'none';
     $('crown').style.display = !noel && seen.size === PROJECTS.length ? '' : 'none';

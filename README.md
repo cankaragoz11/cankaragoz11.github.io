@@ -37,7 +37,7 @@ On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. 
 |---|---|
 | 🎮 **15 cartridges** | Each project has its own icon, and the starred ones are my favourites: Trim, Köprü, Kadraj and Pota. |
 | 🕹️ **The arcade works** | Click the cabinet to play *Cartridge Rain*: catch the falling projects, dodge the bugs, beat your best score. |
-| 🌙 **Day and night** | The room follows your clock. Click the hanging lamp to switch, and the round window to change the weather. |
+| 🌙 **Day and night** | The room opens bright. Click the hanging lamp to switch to night, and the round window to change the weather. |
 | 🤖 **Piko** | Blinks, waves hello, follows the cartridge you point at, reacts when you poke him and suggests a project if you go quiet. There is a crown for playing every cartridge. |
 | 🎄 **New Year** | From December 15 to January 6 the room gets a tree, coloured lights and presents, and Piko wears a hat. |
 | 🔊 **Sound** | Every blip, click and boot jingle is synthesized live with the Web Audio API. There are no audio files, and the mute button remembers your choice. |
@@ -95,7 +95,7 @@ Telefonda kartuşlar kaydırılabilir bir rafta durur; birine dokunman yeterli. 
 
 - 🎮 **15 kartuş:** Her projenin kendi ikonu var. Yıldızlı olanlar favorilerim: Trim, Köprü, Kadraj ve Pota.
 - 🕹️ **Atari çalışıyor:** Makineye tıkla, *Kartuş Yağmuru* oyna: düşen projeleri yakala, böceklerden kaç, rekorunu geç.
-- 🌙 **Gece ve gündüz:** Oda saatine göre açılır. Asılı lambaya tıklayınca gece ya da gündüz olur, yuvarlak pencereye tıklayınca hava değişir.
+- 🌙 **Gece ve gündüz:** Oda aydınlık açılır. Asılı lambaya tıklayınca gece olur, bir daha tıklayınca gündüze döner, yuvarlak pencereye tıklayınca hava değişir.
 - 🤖 **Piko:** Göz kırpar, el sallar, gösterdiğin kartuşa bakar, dürtünce tepki verir, bir süre bir şey yapmazsan sana proje önerir. Bütün kartuşları oynayana taç var.
 - 🎄 **Yılbaşı:** 15 Aralık – 6 Ocak arasında odaya çam ağacı, renkli ışıklar ve hediyeler gelir, Piko şapka takar.
 - 🔊 **Ses:** Bütün sesler Web Audio API ile anında üretilir, hiç ses dosyası yok. Sesi kapatma tercihin hatırlanır.
