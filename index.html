@@ -872,13 +872,25 @@ button { font: inherit; color: inherit; }
 
   // ---------- sound: tiny synth, no audio files ----------
   let ac = null;
+  // browsers keep audio locked until the first click, tap or key press
+  let touched = false;
   function actx() {
+    if (!touched) return null;
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
-    if (ac.state === 'suspended') ac.resume().catch(() => {});
+    if (ac.state !== 'running') ac.resume().catch(() => {});
     return ac;
   }
+  // run fn now, or as soon as the audio wakes up, so the very first click is heard too
+  function audible(fn) {
+    if (muted) return; const a = actx(); if (!a) return;
+    if (a.state === 'running') return fn(a);
+    const t0 = performance.now();
+    a.resume().then(() => { if (performance.now() - t0 < 600 && !muted) fn(a); }).catch(() => {});
+  }
   function tone(f, d, o = {}) {
-    if (muted) return; const a = actx(); if (!a || a.state !== 'running') return;
+    audible(a => playTone(a, f, d, o));
+  }
+  function playTone(a, f, d, o) {
     const t = a.currentTime + (o.delay || 0);
     const osc = a.createOscillator(), g = a.createGain();
     osc.type = o.type || 'square';
@@ -891,7 +903,9 @@ button { font: inherit; color: inherit; }
     osc.start(t); osc.stop(t + d + 0.03);
   }
   function noise(d, vol, delay = 0, cutoff = 600) {
-    if (muted) return; const a = actx(); if (!a || a.state !== 'running') return;
+    audible(a => playNoise(a, d, vol, delay, cutoff));
+  }
+  function playNoise(a, d, vol, delay, cutoff) {
     const t = a.currentTime + delay;
     const buf = a.createBuffer(1, Math.ceil(a.sampleRate * d), a.sampleRate);
     const ch = buf.getChannelData(0);
@@ -911,9 +925,10 @@ button { font: inherit; color: inherit; }
     fanfare: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, 0.12, { vol: 0.045, delay: 0.1 * i })),
     page: () => tone(520, 0.05, { vol: 0.03 }),
   };
-  const unlock = () => actx();
-  window.addEventListener('pointerdown', unlock, { passive: true });
-  window.addEventListener('keydown', unlock);
+  const unlock = () => { touched = true; if (!muted) actx(); };
+  // touch screens only count the end of a tap, so listen for that as well; capture runs before the buttons' own handlers
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, unlock, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && touched && !muted) actx(); });
 
   // ---------- dialog with typewriter ----------
   let typing = 0, lastSay = null;
