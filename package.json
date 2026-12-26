@@ -1,0 +1,13 @@
+{
+  "name": "cafus-room",
+  "private": true,
+  "type": "module",
+  "description": "The page has no dependencies; this file only runs the browser tests.",
+  "scripts": {
+    "build": "sh index-olustur.sh",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0"
+  }
+}

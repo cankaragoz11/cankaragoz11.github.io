@@ -1,3 +1,6 @@
 # full-size source picture stays local; gorseller/oda.webp is what the site uses
 kaynak/
 _og_profile/
+node_modules/
+test-results/
+playwright-report/
