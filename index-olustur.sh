@@ -24,10 +24,39 @@ DESC="Cafu's projects as game cartridges in a cartoon treehouse. Pick one and Pi
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "$URL",
+  "name": "Cafu's Room",
+  "description": "$DESC",
+  "inLanguage": ["en", "tr"],
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Can Karagöz",
+    "alternateName": ["Cafu", "cankaragoz11"],
+    "url": "https://cankaragoz.xyz/",
+    "image": "${URL}og.jpg",
+    "sameAs": ["https://github.com/cankaragoz11", "https://dorahacks.io/builder/cafu1107"],
+    "knowsAbout": ["TypeScript", "React", "JavaScript", "Rust", "C#", "C++", "Arduino"]
+  }
+}
+</script>
 </head>
 <body>
 HEAD
   sed -e '/^<title>/d' -e '/^<meta name="description"/d' portfolyo.html
   printf '\n</body>\n</html>\n'
 } > index.html
-echo "index.html yazildi"
+
+# Arama motorları için: oda ve buradaki projelerin siteleri (PROJECTS listesindeki "site" adresleri)
+{
+  echo '<?xml version="1.0" encoding="UTF-8"?>'
+  echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  echo "  <url><loc>$URL</loc></url>"
+  sed -n "s#^ *site: '\($URL[^']*\)'.*#  <url><loc>\1</loc></url>#p" portfolyo.html
+  echo '</urlset>'
+} > sitemap.xml
+printf 'User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' "$URL" > robots.txt
+echo "index.html, sitemap.xml ve robots.txt yazildi"
