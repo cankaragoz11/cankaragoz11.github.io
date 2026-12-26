@@ -26,7 +26,7 @@
 ## How to play
 
 1. **Pick** a cartridge: point at it, or use <kbd>←</kbd> <kbd>→</kbd>. Piko looks at it and tells you what it is.
-2. **Plug it in** with a click or <kbd>Enter</kbd>. The cartridge flies into Piko's slot, his screen boots, and the project card opens with a screenshot, a description and links to the live site, the download and the code.
+2. **Plug it in** with a click or <kbd>Enter</kbd>. The cartridge flies into Piko's slot, his screen boots, and the project card opens with a screenshot, a description, the hardest problem behind it and links to the live site, the download and the code.
 3. **Flip** to the next project with <kbd>‹</kbd> <kbd>›</kbd> or the arrow keys, and **eject** with <kbd>Esc</kbd>.
 
 On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. Want to skip the game? **List** in the top bar shows every project on one page.
@@ -43,7 +43,7 @@ On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. 
 | 🔊 **Sound** | Every blip, click and boot jingle is synthesized live with the Web Audio API. There are no audio files, and the mute button remembers your choice. |
 | ⭐ **Progress** | The dialog box counts how many cartridges you have played. |
 | 🌍 **Two languages** | English by default, Turkish with one click in the top bar. |
-| ♿ **Accessible** | Full keyboard play, labelled controls and a spoken dialog for screen readers. With reduced motion turned on, the animations are skipped. |
+| ♿ **Accessible** | Full keyboard play, labelled controls and a spoken dialog for screen readers. The animations are skipped if your system asks for reduced motion, or if you turn on **Reduce motion** in the about sheet (click *Cafu*). |
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ On a phone, the cartridges sit on a shelf you can swipe; tap one to plug it in. 
 
 ## How it's made
 
-- **One HTML file, no framework, no build step.** `portfolyo.html` holds the page, the styles and the script. `index.html` is the same page wrapped with the `<head>` tags GitHub Pages needs (title, social preview, favicon).
+- **One HTML file, no framework, no build step.** `portfolyo.html` holds the page, the styles and the script. `index.html` is the same page wrapped with the `<head>` tags GitHub Pages needs (title, social preview, favicon, data for search engines). The same script writes `sitemap.xml`.
 - **Piko** is an inline SVG drawn by hand in code, so his face, screen and cartridge slot can change while you play.
 - **The room** is a single illustration generated with AI (Higgsfield, Nano Banana) and then sharpened. The project screenshots are taken from the live sites.
 
@@ -65,9 +65,12 @@ git clone https://github.com/cankaragoz11/cankaragoz11.github.io
 cd cankaragoz11.github.io
 sh index-olustur.sh          # rebuild index.html after editing portfolyo.html
 python -m http.server 8000   # then open http://localhost:8000
+
+npm ci && npx playwright install chromium
+npm test                     # opens every project on a desktop and a phone screen
 ```
 
-To add a project, add an entry to the `PROJECTS` array in `portfolyo.html` (name, category, colour, position in the room, English and Turkish text, links), a 24×24 icon path to `ICON`, and put a 1000×625 screenshot in `gorseller/`.
+To add a project, add an entry to the `PROJECTS` array in `portfolyo.html` (name, kind, colour, position in the room, English and Turkish text with the hard part, links), a 24×24 icon path to `ICON`, and put a 1000×625 screenshot in `gorseller/`.
 
 </details>
 
@@ -86,7 +89,7 @@ The code is [MIT](LICENSE). The room illustration was made for this site.
 ### Nasıl oynanır
 
 1. Bir kartuş **seç**: üzerine gel ya da <kbd>←</kbd> <kbd>→</kbd> tuşlarını kullan. Piko kartuşa bakıp ne olduğunu söyler.
-2. Tıklayarak ya da <kbd>Enter</kbd> ile **tak**. Kartuş Piko'nun yuvasına uçar, ekranı açılır ve proje kartı gelir: ekran görüntüsü, açıklama, canlı site, indirme ve kod linkleri.
+2. Tıklayarak ya da <kbd>Enter</kbd> ile **tak**. Kartuş Piko'nun yuvasına uçar, ekranı açılır ve proje kartı gelir: ekran görüntüsü, açıklama, projenin en zor kısmı, canlı site, indirme ve kod linkleri.
 3. <kbd>‹</kbd> <kbd>›</kbd> ya da ok tuşlarıyla sonraki projeye **geç**, <kbd>Esc</kbd> ile **çıkar**.
 
 Telefonda kartuşlar kaydırılabilir bir rafta durur; birine dokunman yeterli. Oyunla uğraşmak istemezsen üst çubuktaki **Liste** bütün projeleri tek sayfada gösterir.
@@ -101,7 +104,7 @@ Telefonda kartuşlar kaydırılabilir bir rafta durur; birine dokunman yeterli. 
 - 🔊 **Ses:** Bütün sesler Web Audio API ile anında üretilir, hiç ses dosyası yok. Sesi kapatma tercihin hatırlanır.
 - ⭐ **İlerleme:** Konuşma kutusu kaç kartuş oynadığını sayar.
 - 🌍 **İki dil:** İngilizce açılır, üst çubuktan Türkçeye geçilir.
-- ♿ **Erişilebilir:** Tamamen klavyeyle oynanır, ekran okuyucular için etiketler ve sesli okunan konuşma kutusu var. Azaltılmış hareket ayarı açıksa animasyonlar atlanır.
+- ♿ **Erişilebilir:** Tamamen klavyeyle oynanır, ekran okuyucular için etiketler ve sesli okunan konuşma kutusu var. Cihazında azaltılmış hareket ayarı açıksa ya da hakkında penceresindeki (*Cafu* yazısına tıkla) **Animasyonları azalt** düğmesini açarsan animasyonlar atlanır.
 
 ### Nasıl yapıldı
 

@@ -299,6 +299,9 @@ button { font: inherit; color: inherit; }
 .panel h2 { margin: 0; font: 400 30px/1 var(--font-display); letter-spacing: .01em; }
 .panel__tagline { margin: 0 0 10px; font: 500 15px/1.35 var(--font-body); color: var(--muted-ink); }
 .panel__desc { margin: 0 0 12px; font-size: 16.5px; line-height: 1.45; }
+.hard { margin: 0 0 14px; background: #fff8e8; border: 2.5px dashed var(--ink); border-radius: 12px; padding: 10px 12px; }
+.hard h3 { margin: 0 0 3px; font: 700 14px/1.3 var(--font-body); }
+.hard p { margin: 0; font-size: 15px; line-height: 1.45; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
 .tags li { font: 600 12px/1 var(--font-body); background: var(--paper-2); border: 2px solid var(--ink); border-radius: 7px; padding: 5px 8px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -344,6 +347,11 @@ button { font: inherit; color: inherit; }
 .sheet p.now { margin-top: 14px; font-size: 14px; }
 .now__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #39d98a; box-shadow: 0 0 0 3px rgba(57, 217, 138, .3); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(57, 217, 138, 0); } }
+.switch { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 15px/1.2 var(--font-body); cursor: pointer; }
+.switch i { flex: none; width: 46px; height: 26px; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff8e8; position: relative; }
+.switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); }
+.switch[aria-pressed="true"] i { background: #39d98a; }
+.switch[aria-pressed="true"] i::after { left: auto; right: 2px; }
 .sheet .small { font-size: 13px; color: var(--muted-ink); }
 .lfilter { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
 .lfilter button { font: 600 14px/1 var(--font-body); color: var(--ink); background: #fff8e8; border: 2.5px solid var(--ink); border-radius: 999px; min-height: 36px; padding: 0 13px; cursor: pointer; }
@@ -426,17 +434,17 @@ button { font: inherit; color: inherit; }
 .short .dialog__hint { margin-top: 4px; font-size: 13px; }
 .short .panel { inset: calc(env(safe-area-inset-top, 0px) + 8px) calc(env(safe-area-inset-right, 0px) + 12px) calc(env(safe-area-inset-bottom, 0px) + 12px) calc(env(safe-area-inset-left, 0px) + 10px); padding-top: 8px; }
 .short .panel__bar { margin-bottom: 8px; }
-.short .panel__scroll { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 18px; align-items: start; }
-.short .panel__shot { grid-row: 1 / -1; position: sticky; top: 0; }
+.short .panel__scroll { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 18px; align-items: start; }
+.short .panel__scroll > * { grid-column: 2; }
+.short .panel__scroll > .panel__shot { grid-area: 1 / 1 / -1 / 2; position: sticky; top: 0; }
 .short .panel__head { margin-top: 0; }
 .short .panel > .actions { padding: 8px 16px 10px; }
 .short .arcade { width: min(620px, calc((100vh - 130px) * 4 / 3)); }
 
-@media (prefers-reduced-motion: reduce) {
-  .cart__float, .piko__body, .piko.wave #armR, .piko .app__scan, .dialog__text .caret { animation: none !important; }
-  .panel.is-open, .sheet[open], .now__dot, .lights .tw, .noel .tw, .crt-fall, .crt-piko { animation: none; }
-  .scene__bg { transition: none; }
-}
+/* the visitor's system setting, or the switch in the about sheet */
+.calm :is(.cart__float, .piko__body, .piko.wave #armR, .piko .app__scan, .piko .app__content, .piko.busy #led, .dialog__text .caret) { animation: none !important; }
+.calm :is(.panel.is-open, .sheet[open], .now__dot, .lights .tw, .noel .tw, .crt-fall, .crt-piko) { animation: none; }
+.calm .scene__bg { transition: none; }
 </style>
 
 <div class="room" id="room">
@@ -616,6 +624,7 @@ button { font: inherit; color: inherit; }
   </div>
   <p class="panel__tagline" id="pTag"></p>
   <p class="panel__desc" id="pDesc"></p>
+  <div class="hard"><h3 id="pHardT"></h3><p id="pHard"></p></div>
   <ul class="tags" id="pTags"></ul>
   </div>
   <div class="actions" id="pActions"></div>
@@ -644,6 +653,7 @@ button { font: inherit; color: inherit; }
       <a class="btn" href="https://dorahacks.io/builder/cafu1107" target="_blank" rel="noopener">DoraHacks ↗</a>
       <button type="button" class="btn" id="aList"></button>
     </div>
+    <button type="button" class="switch" id="calm" aria-pressed="false"><i aria-hidden="true"></i><span id="aCalm"></span></button>
     <p class="small" id="aCredit"></p>
   </div>
 </dialog>
@@ -712,83 +722,115 @@ button { font: inherit; color: inherit; }
     { id: 'trim', kind: 'win', name: 'Trim', c: '#202124', on: '#fff', x: 60.5, y: 72, tilt: 4,
       site: 'https://cankaragoz11.github.io/trim-browser/', dl: GH + 'trim-browser/releases/latest', repo: 'trim-browser', shot: 'trim',
       tags: ['JavaScript', 'Electron', 'Chromium', 'GPL-3.0'],
-      tr: { tag: 'Kendi masaüstü tarayıcım', desc: 'Windows için sade bir tarayıcı: yerleşik reklam engelleme, uyuyan sekmeler, dikey sekmeler, bölünmüş görünüm ve okuma modu. Chrome eklentileri kurulur, Netflix ve Spotify da oynar.' },
-      en: { tag: 'My own desktop browser', desc: 'A lean browser for Windows with built-in ad blocking, sleeping tabs, vertical tabs, split view and reader mode. Chrome extensions install, and Netflix and Spotify play.' } },
+      tr: { tag: 'Kendi masaüstü tarayıcım', desc: 'Windows için sade bir tarayıcı: yerleşik reklam engelleme, uyuyan sekmeler, dikey sekmeler, bölünmüş görünüm ve okuma modu. Chrome eklentileri kurulur, Netflix ve Spotify da oynar.',
+        hard: 'Reklam engelleyicinin hazır Electron eklentisi normal ve gizli pencereyi aynı anda taşıyamıyordu. Eklentiyi bırakıp motorunu doğrudan tarayıcıya bağladım.' },
+      en: { tag: 'My own desktop browser', desc: 'A lean browser for Windows with built-in ad blocking, sleeping tabs, vertical tabs, split view and reader mode. Chrome extensions install, and Netflix and Spotify play.',
+        hard: 'The ad blocker\'s ready-made Electron adapter broke as soon as a normal and a private window were open together. I dropped the adapter and wired its engine straight into the browser.' } },
     { id: 'knot', kind: 'glasses', name: 'Knot', c: '#ffb347', x: 13, y: 80, tilt: -5,
       site: 'https://cankaragoz11.github.io/knot/', repo: 'knot', shot: 'knot',
       tags: ['TypeScript', 'WebGL2', 'Meta Ray-Ban Display'],
-      tr: { tag: 'Gözlükte adım adım kravat ve düğüm', desc: 'Meta Ray-Ban Display gözlükte kravat ve ip düğümlerini 3D olarak adım adım öğretir. Eller serbest: adımlar sesle ya da parmak hareketiyle ilerler.' },
-      en: { tag: 'Tie a tie or a knot, step by step on your glasses', desc: 'Teaches tie and rope knots step by step in 3D on Meta Ray-Ban Display glasses, hands-free: move through the steps by voice or with a pinch.' } },
+      tr: { tag: 'Gözlükte adım adım kravat ve düğüm', desc: 'Meta Ray-Ban Display gözlükte kravat ve ip düğümlerini 3D olarak adım adım öğretir. Eller serbest: adımlar sesle ya da parmak hareketiyle ilerler.',
+        hard: 'Yanlış atılmış bir düğüm de simülasyonda sıkıca kapanıyor, yani güzel görünmesi doğru olduğunu göstermiyor. Bu yüzden ip düğümlerinde ipin nerede üstten, nerede alttan geçtiği ayrıca kontrol ediliyor.' },
+      en: { tag: 'Tie a tie or a knot, step by step on your glasses', desc: 'Teaches tie and rope knots step by step in 3D on Meta Ray-Ban Display glasses, hands-free: move through the steps by voice or with a pinch.',
+        hard: 'A wrongly tied knot pulls tight in the simulation too, so looking right proves nothing. For the rope knots, where the rope goes over and where it goes under is checked separately.' } },
     { id: 'kadraj', kind: 'win', name: 'Kadraj', c: '#ff5a5f', x: 41.8, y: 46, tilt: -6,
       site: 'https://cankaragoz11.github.io/kadraj/', dl: GH + 'kadraj/releases/latest', repo: 'kadraj', shot: 'kadraj',
       tags: ['C#', '.NET 10', 'WPF', 'C++', 'Media Foundation', 'ONNX Runtime'],
-      tr: { tag: 'Telefonunu Windows webcam\'ine çevir', desc: 'Yapay zekâ ile arka plan bulanıklaştırma ve değiştirme, filtreler, çerçeveler ve isim etiketi. Telefona uygulama kurmak yok: QR kodu okut, Zoom, Teams, Discord ve Meet\'te kamera olarak görünsün.' },
-      en: { tag: 'Turn your phone into a Windows webcam', desc: 'AI background blur and replacement, filters, frames and a name tag. No phone app: scan a QR code and it shows up as a camera in Zoom, Teams, Discord and Meet.' } },
+      tr: { tag: 'Telefonunu Windows webcam\'ine çevir', desc: 'Yapay zekâ ile arka plan bulanıklaştırma ve değiştirme, filtreler, çerçeveler ve isim etiketi. Telefona uygulama kurmak yok: QR kodu okut, Zoom, Teams, Discord ve Meet\'te kamera olarak görünsün.',
+        hard: 'Kıpırdamadan duran biri görüntüden yavaşça siliniyordu, çünkü birebir aynı kareler yapay zekâyı yanıltıyor. Modele giden kopyaya gözle görülmeyecek kadar az kumlanma ekleyince düzeldi.' },
+      en: { tag: 'Turn your phone into a Windows webcam', desc: 'AI background blur and replacement, filters, frames and a name tag. No phone app: scan a QR code and it shows up as a camera in Zoom, Teams, Discord and Meet.',
+        hard: 'Someone sitting perfectly still slowly faded out of the picture, because identical frames fool the model. Adding a trace of noise, only to the copy the model sees, fixed it.' } },
     { id: 'openglide', kind: 'web', name: 'OpenGlide', c: '#39d98a', x: 20, y: 35, tilt: 5,
       site: 'https://cankaragoz11.github.io/openglide/', repo: 'openglide', shot: 'openglide',
       tags: ['TypeScript', 'React', 'WebHID', 'HID++'],
-      tr: { tag: 'Oyun fareleri için tarayıcı paneli', desc: '40\'tan fazla markada DPI, polling rate, sensör, tuş ve RGB ayarlarını WebHID ile doğrudan fareye yazar. Üretici programı, hesap veya veri toplama yok.' },
-      en: { tag: 'A browser control panel for gaming mice', desc: 'DPI, polling rate, sensor, buttons and RGB over WebHID for 40+ brands, with no vendor bloatware, account or telemetry.' } },
+      tr: { tag: 'Oyun fareleri için tarayıcı paneli', desc: '40\'tan fazla markada DPI, polling rate, sensör, tuş ve RGB ayarlarını WebHID ile doğrudan fareye yazar. Üretici programı, hesap veya veri toplama yok.',
+        hard: 'Her marka fareyle kendi dilinde konuşuyor ve yanlış bir komut ayarları bozabilir. Tahminle komut gönderilmiyor: her biri gerçek bir kayıttan ya da açık kaynak bir projeden geliyor.' },
+      en: { tag: 'A browser control panel for gaming mice', desc: 'DPI, polling rate, sensor, buttons and RGB over WebHID for 40+ brands, with no vendor bloatware, account or telemetry.',
+        hard: 'Every brand talks to its mice in its own language, and a wrong command could mess up the settings. Nothing is guessed: each command comes from a real recording or an open-source project.' } },
     { id: 'pota', kind: 'web', name: 'Pota', c: '#ff8a2a', x: 61, y: 45, tilt: -4,
       site: 'https://cankaragoz11.github.io/pota/', repo: 'pota', shot: 'pota',
       tags: ['TypeScript', 'React', 'Vite', 'TanStack Query', 'Cloudflare Workers', 'D1', 'PWA'],
-      tr: { tag: '18 ligden canlı basketbol skorları', desc: 'Basketbol Süper Ligi ve EuroLeague\'den NBA\'e 18 ligin canlı skorları ve istatistikleri: box score, maç akışı, şut haritası, geçmiş maçlar, maç özetleri, puan durumu ve haberler. Türkçe ve İngilizce; reklam ve bahis oranı yok.' },
-      en: { tag: 'Live basketball scores from 18 leagues', desc: 'Live scores and stats from the Turkish Super League and EuroLeague to the NBA: box scores, play-by-play, shot charts, head to head, highlights, standings and news, in Turkish and English. No ads and no betting odds.' } },
+      tr: { tag: '18 ligden canlı basketbol skorları', desc: 'Basketbol Süper Ligi ve EuroLeague\'den NBA\'e 18 ligin canlı skorları ve istatistikleri: box score, maç akışı, şut haritası, geçmiş maçlar, maç özetleri, puan durumu ve haberler. Türkçe ve İngilizce; reklam ve bahis oranı yok.',
+        hard: 'EuroLeague verisi son düdükten sonra da maçı canlı göstermeye devam ediyor. Uygulama maçın bittiğini periyot ve saatten kendisi anlıyor.' },
+      en: { tag: 'Live basketball scores from 18 leagues', desc: 'Live scores and stats from the Turkish Super League and EuroLeague to the NBA: box scores, play-by-play, shot charts, head to head, highlights, standings and news, in Turkish and English. No ads and no betting odds.',
+        hard: 'The EuroLeague feed keeps calling a game live after the final buzzer. The app works out from the period and the clock that it is over.' } },
     { id: 'kopru', kind: 'win', name: 'Köprü', c: '#ff5b1f', x: 36, y: 70, tilt: -4,
       dl: GH + 'kopru/releases/latest', repo: 'kopru', shot: 'kopru',
       tags: ['Rust', 'Tauri 2', 'React', 'TypeScript', 'Android'],
-      tr: { tag: 'Telefonunla bilgisayarın arasında köprü', desc: 'Android telefonunun ekranını bilgisayarda gör ve kullan; dosya, fotoğraf, bildirim ve panoyu iki yönde taşı, telefonun kamerasını aç. iPhone tarayıcıdan bağlanır. Telefona hiçbir şey kurulmaz.' },
-      en: { tag: 'A bridge between your phone and PC', desc: 'See and control your Android screen on the PC, move files, photos and the clipboard both ways, get notifications and use the phone camera. iPhones connect through the browser. Nothing to install on the phone.' } },
+      tr: { tag: 'Telefonunla bilgisayarın arasında köprü', desc: 'Android telefonunun ekranını bilgisayarda gör ve kullan; dosya, fotoğraf, bildirim ve panoyu iki yönde taşı, telefonun kamerasını aç. iPhone tarayıcıdan bağlanır. Telefona hiçbir şey kurulmaz.',
+        hard: 'Ekran kartının video çözücüsü 12-16 kareyi elinde tutuyordu; telefon ekranı donmuş gibi görünüyordu. Yazılımlı çözücüye geçince görüntü anında gelmeye başladı.' },
+      en: { tag: 'A bridge between your phone and PC', desc: 'See and control your Android screen on the PC, move files, photos and the clipboard both ways, get notifications and use the phone camera. iPhones connect through the browser. Nothing to install on the phone.',
+        hard: 'The hardware video decoder held back 12 to 16 frames, so the phone screen looked frozen. Decoding in software shows every frame as it arrives.' } },
     { id: 'mimik', kind: 'win', name: 'Mimik', c: '#c6f135', x: 50, y: 37, tilt: -3,
       dl: GH + 'mimik/releases/latest', repo: 'mimik', shot: 'mimik',
       tags: ['TypeScript', 'React', 'Rust', 'Tauri 2', 'MediaPipe', { tr: 'Hackathon projesi', en: 'Hackathon project' }],
-      tr: { tag: 'Bilgisayarını yüzünle kullan', desc: 'Elini kullanamayan insanlar için: imleci gözlerinle ya da başınla yönet, gülümseme, kaş kaldırma, göz kırpma gibi mimiklerle tıkla. Sıradan bir webcam yeter; yapay zekâ cihazda çalışır, görüntü bilgisayardan çıkmaz.' },
-      en: { tag: 'Use your computer with your face', desc: 'For people who cannot use their hands: move the pointer with your eyes or head and click with expressions like a smile, raised eyebrows or a wink. An ordinary webcam is enough; the AI runs on the device and the video never leaves it.' } },
+      tr: { tag: 'Bilgisayarını yüzünle kullan', desc: 'Elini kullanamayan insanlar için: imleci gözlerinle ya da başınla yönet, gülümseme, kaş kaldırma, göz kırpma gibi mimiklerle tıkla. Sıradan bir webcam yeter; yapay zekâ cihazda çalışır, görüntü bilgisayardan çıkmaz.',
+        hard: 'Göz, web kamerasında sadece birkaç piksel oynuyor ve imleç titriyor. Çözüm işi bölmek oldu: bakış imleci yaklaştırıyor, ince ayarı başın küçük hareketi yapıyor.' },
+      en: { tag: 'Use your computer with your face', desc: 'For people who cannot use their hands: move the pointer with your eyes or head and click with expressions like a smile, raised eyebrows or a wink. An ordinary webcam is enough; the AI runs on the device and the video never leaves it.',
+        hard: 'On a webcam an eye moves by only a few pixels, so the pointer shakes. The answer was to split the job: your gaze brings the pointer close and a small head movement does the fine tuning.' } },
     { id: 'promtsal', kind: 'web', name: 'Promtsal', c: '#a7f3d0', x: 10, y: 27, tilt: 5,
       site: 'https://cankaragoz11.github.io/promtsal/', repo: 'promtsal', shot: 'promtsal',
       tags: ['JavaScript', 'Gemini API', { tr: 'Sunucusuz', en: 'No server' }],
-      tr: { tag: 'Dağınık promptları netleştirir', desc: 'Yapay zekâya yazdığın dağınık metni temizler ya da güçlendirir, neyi neden değiştirdiğini kelime kelime gösterir ve eksik bilgiyi tahmin etmek yerine sorar. Kendi Gemini anahtarınla çalışır, sunucu yok.' },
-      en: { tag: 'Turns messy prompts into clear ones', desc: 'Cleans up or strengthens what you write to an AI, shows word by word what changed and why, and asks about missing details instead of guessing. Runs with your own Gemini key, no server.' } },
+      tr: { tag: 'Dağınık promptları netleştirir', desc: 'Yapay zekâya yazdığın dağınık metni temizler ya da güçlendirir, neyi neden değiştirdiğini kelime kelime gösterir ve eksik bilgiyi tahmin etmek yerine sorar. Kendi Gemini anahtarınla çalışır, sunucu yok.',
+        hard: 'Bir modele "bu promptu güçlendir" deyince senin söylemediğin istekleri uydurmaya başlıyor. Eksik bilgi önemliyse artık uydurmak yerine sana soru soruyor.' },
+      en: { tag: 'Turns messy prompts into clear ones', desc: 'Cleans up or strengthens what you write to an AI, shows word by word what changed and why, and asks about missing details instead of guessing. Runs with your own Gemini key, no server.',
+        hard: 'Tell a model to strengthen a prompt and it starts inventing requirements you never gave. When a missing detail matters, it now has to ask you instead.' } },
     { id: 'sunseat', kind: 'web', name: 'Sunseat', c: '#ffd23f', x: 29, y: 74, tilt: -5,
       site: 'https://cankaragoz11.github.io/sunseat/', repo: 'sunseat', shot: 'sunseat',
       tags: ['JavaScript', 'Leaflet', 'OSRM', 'Open-Meteo', 'PWA'],
-      tr: { tag: 'Güneş hangi koltuğa vuracak?', desc: 'Rotanı, çıkış saatini ve arabanı seç; her koltuğa dakika dakika ne kadar güneş geldiğini gör. En iyi çıkış saati, göz kamaşması uyarısı, kabin sıcaklığı ve hangi yöne park etmen gerektiğini söyleyen park modu var.' },
-      en: { tag: 'Which car seat will the sun hit?', desc: 'Pick a route, a departure time and your car, and see minute by minute how much sun every seat gets, with the best time to leave, glare warnings, cabin temperature and a park mode that tells you which way to face.' } },
+      tr: { tag: 'Güneş hangi koltuğa vuracak?', desc: 'Rotanı, çıkış saatini ve arabanı seç; her koltuğa dakika dakika ne kadar güneş geldiğini gör. En iyi çıkış saati, göz kamaşması uyarısı, kabin sıcaklığı ve hangi yöne park etmen gerektiğini söyleyen park modu var.',
+        hard: 'Yol boyunca hem araba dönüyor hem güneş ilerliyor, yani tek bir cevap yok. Rota parçalara bölünüyor ve her an için güneşin hangi camdan girdiği yeniden hesaplanıyor.' },
+      en: { tag: 'Which car seat will the sun hit?', desc: 'Pick a route, a departure time and your car, and see minute by minute how much sun every seat gets, with the best time to leave, glare warnings, cabin temperature and a park mode that tells you which way to face.',
+        hard: 'On the way the car turns and the sun moves, so there is no single answer. The route is split into pieces, and for each moment it works out again which window the sun comes through.' } },
     { id: 'komponent-depo', kind: 'web', name: 'Komponent Depo', c: '#ff9ec0', x: 79, y: 78, tilt: 4,
       site: 'https://cankaragoz11.github.io/komponent-depo/', repo: 'komponent-depo', shot: 'komponent-depo',
       tags: ['JavaScript', 'HTML', 'localStorage', 'EN · TR · DE'],
-      tr: { tag: 'Elektronik parça envanteri', desc: 'Elektronik parçalar için stok uygulaması: otomatik fotoğraf arama, fotoğraf düzenleyici, alışveriş listesi ve stok geçmişi. Türkçe, İngilizce ve Almanca; bağımlılığı olmayan tek bir HTML dosyası.' },
-      en: { tag: 'Inventory for electronic parts', desc: 'Inventory app for electronic parts with automatic photo search, a photo editor, a shopping list and stock history. English, Turkish and German in a single HTML file with zero dependencies.' } },
+      tr: { tag: 'Elektronik parça envanteri', desc: 'Elektronik parçalar için stok uygulaması: otomatik fotoğraf arama, fotoğraf düzenleyici, alışveriş listesi ve stok geçmişi. Türkçe, İngilizce ve Almanca; bağımlılığı olmayan tek bir HTML dosyası.',
+        hard: 'Fotoğraf aramasında parça yerine logolar ve şemalar çıkıyordu. Sonuçlar artık parçanın adına ve değerine göre puanlanıp sıralanıyor.' },
+      en: { tag: 'Inventory for electronic parts', desc: 'Inventory app for electronic parts with automatic photo search, a photo editor, a shopping list and stock history. English, Turkish and German in a single HTML file with zero dependencies.',
+        hard: 'Searching for a part photo brought up logos and diagrams. Results are now scored against the part\'s name and value, and the best ones come first.' } },
     { id: 'itumtal', kind: 'web', name: 'İTÜ MTAL', c: '#4a74ff', on: '#fff', x: 77, y: 33, tilt: 5,
       site: 'https://cankaragoz11.github.io/itumtal/', repo: 'itumtal', shot: 'itumtal',
       tags: ['JavaScript', 'HTML', 'CSS'],
-      tr: { tag: 'Okul tanıtım ve ziyaret sitesi', desc: 'İTÜ Mesleki ve Teknik Anadolu Lisesi için tanıtım sitesi: okul ziyareti başvurusu, katılım teyidi ve rehberlik paneli.' },
-      en: { tag: 'School website with visit booking', desc: 'Website for İTÜ Vocational and Technical High School: visit applications, attendance confirmation and a counselling panel.' } },
+      tr: { tag: 'Okul tanıtım ve ziyaret sitesi', desc: 'İTÜ Mesleki ve Teknik Anadolu Lisesi için tanıtım sitesi: okul ziyareti başvurusu, katılım teyidi ve rehberlik paneli.',
+        hard: 'Okulun internet ağı sitenin adresini açmıyordu, yani okulda gösterilemiyordu. Çift tıklayınca internetsiz açılan ayrı bir tanıtım kopyası hazırlandı.' },
+      en: { tag: 'School website with visit booking', desc: 'Website for İTÜ Vocational and Technical High School: visit applications, attendance confirmation and a counselling panel.',
+        hard: 'The school network blocked the site\'s address, so it could not be shown at school. There is now a separate demo copy that opens with a double click, without the internet.' } },
     { id: 'rebornix', kind: 'win', name: 'Rebornix', c: '#9b6bff', on: '#fff', x: 82, y: 55, tilt: -6,
       dl: GH + 'Rebornix/releases/latest', repo: 'Rebornix', mock: 'rebornix',
       tags: ['C#', '.NET 10', 'WPF', 'winget'],
-      tr: { tag: 'Formattan önce yedekle, sonra geri kur', desc: 'Format atmadan önce her şeyi yedekler, formattan sonra tek tıkla geri kurar: sürücüler, Wi-Fi şifreleri (AES-256), winget ile programlar, oyun kayıtları ve Windows ayarları. Kurulum gerektirmeyen tek bir .exe; Türkçe, İngilizce ve Almanca.' },
-      en: { tag: 'Back up before a reinstall, restore after', desc: 'Back up everything before reinstalling Windows, then restore it in one click: drivers, Wi-Fi passwords (AES-256), apps via winget, game saves and Windows settings. A portable single .exe in English, Turkish and German.' } },
+      tr: { tag: 'Formattan önce yedekle, sonra geri kur', desc: 'Format atmadan önce her şeyi yedekler, formattan sonra tek tıkla geri kurar: sürücüler, Wi-Fi şifreleri (AES-256), winget ile programlar, oyun kayıtları ve Windows ayarları. Kurulum gerektirmeyen tek bir .exe; Türkçe, İngilizce ve Almanca.',
+        hard: 'Windows\'u değiştiren bir programı, Windows\'a dokunmadan denemek gerekiyordu. Çözüm: her şeyi anlatıp hiçbir şeyi değiştirmeyen bir deneme modu ve testler için ayrı bir köşe.' },
+      en: { tag: 'Back up before a reinstall, restore after', desc: 'Back up everything before reinstalling Windows, then restore it in one click: drivers, Wi-Fi passwords (AES-256), apps via winget, game saves and Windows settings. A portable single .exe in English, Turkish and German.',
+        hard: 'A program that changes Windows had to be tested without touching Windows. The answer was a dry run that reports every step but changes nothing, and a separate corner for the tests.' } },
     { id: 'cizgi-izleyen', kind: 'hw', name: 'Çizgi izleyen', c: '#b3261e', on: '#fff', x: 90, y: 80, tilt: -5,
       site: 'https://cankaragoz11.github.io/cizgi-izleyen/', repo: 'cizgi-izleyen', shot: 'cizgi-izleyen',
       tags: ['Arduino', 'C++', 'three.js', { tr: 'Okul takımı', en: 'School team' }],
-      tr: { tag: 'Okul takımımızın çizgi izleyen robotu', desc: 'Arduino UNO, L298N ve 4 kızılötesi sensörle siyah çizgiyi izleyen robot. Anlatım sayfasında patlatılmış 3D model, kodla aynı kuralları çalıştıran pist simülasyonu ve ayar menülü kod üretici var.' },
-      en: { tag: 'Our school team\'s line-following robot', desc: 'A robot that follows a black line with an Arduino UNO, an L298N driver and 4 IR sensors. Its page has an exploded 3D model, a track simulator running the same rules as the code and a code generator with settings.' } },
+      tr: { tag: 'Okul takımımızın çizgi izleyen robotu', desc: 'Arduino UNO, L298N ve 4 kızılötesi sensörle siyah çizgiyi izleyen robot. Anlatım sayfasında patlatılmış 3D model, kodla aynı kuralları çalıştıran pist simülasyonu ve ayar menülü kod üretici var.',
+        hard: 'Keskin virajda bütün sensörler çizgiyi kaçırabiliyor. Kod çizgiyi en son hangi tarafta gördüğünü aklında tutuyor ve onu o tarafa dönerek arıyor.' },
+      en: { tag: 'Our school team\'s line-following robot', desc: 'A robot that follows a black line with an Arduino UNO, an L298N driver and 4 IR sensors. Its page has an exploded 3D model, a track simulator running the same rules as the code and a code generator with settings.',
+        hard: 'In a sharp turn every sensor can lose the line at once. The code remembers which side it last saw the line on and turns that way to look for it.' } },
     { id: 'potpilot', kind: 'web', name: 'PotPilot', c: '#0f3d3e', on: '#fff', x: 94, y: 30, tilt: -4,
       site: 'https://potpilot-iota.vercel.app/', repo: 'potpilot', shot: 'potpilot',
       tags: ['Solidity', 'TypeScript', 'Next.js', { tr: 'Hackathon projesi', en: 'Hackathon project' }],
-      tr: { tag: 'Kurallarını çiğneyemeyen yapay zekâlı grup cüzdanı', desc: 'Arkadaşlarla ortak para: harcamaları bir yapay zekâ ajanı yapar ama grubun koyduğu kurallar akıllı sözleşmede, ajan onları aşamaz. QDay Aevum hackathonu için yazıldı, test ağında çalışır.' },
-      en: { tag: 'A group wallet whose AI agent cannot break your rules', desc: 'Shared money with friends: an AI agent makes the payments, but the group\'s rules live in a smart contract the agent cannot get around. Built for the QDay Aevum hackathon, runs on testnet.' } },
+      tr: { tag: 'Kurallarını çiğneyemeyen yapay zekâlı grup cüzdanı', desc: 'Arkadaşlarla ortak para: harcamaları bir yapay zekâ ajanı yapar ama grubun koyduğu kurallar akıllı sözleşmede, ajan onları aşamaz. QDay Aevum hackathonu için yazıldı, test ağında çalışır.',
+        hard: 'Bir yapay zekâ güzel sözle ikna edilebilir. O yüzden sınırlar ona verilen talimatta değil, akıllı sözleşmede duruyor: ajan kandırılsa bile limiti aşamıyor.' },
+      en: { tag: 'A group wallet whose AI agent cannot break your rules', desc: 'Shared money with friends: an AI agent makes the payments, but the group\'s rules live in a smart contract the agent cannot get around. Built for the QDay Aevum hackathon, runs on testnet.',
+        hard: 'An AI can be talked into things. So the limits are not in its instructions but in the smart contract: even a fooled agent cannot go over them.' } },
     { id: 'pota-live', kind: 'glasses', name: 'Pota Live', c: '#ffcf99', x: 94, y: 49, tilt: 5,
       site: 'https://cankaragoz11.github.io/pota-live/', repo: 'pota-live', shot: 'pota-live',
       tags: ['TypeScript', 'Meta Ray-Ban Display'],
-      tr: { tag: 'Gözlükte canlı basketbol skorları', desc: 'Meta Ray-Ban Display gözlük için canlı skor uygulaması: NBA, EuroLeague ve EuroCup maçları gözünün önünde. Takip ettiğin ligleri sesle seçebilirsin.' },
-      en: { tag: 'Live basketball scores on your glasses', desc: 'A live score app for Meta Ray-Ban Display glasses: NBA, EuroLeague and EuroCup games right in front of your eyes. Pick the leagues you follow by voice.' } },
+      tr: { tag: 'Gözlükte canlı basketbol skorları', desc: 'Meta Ray-Ban Display gözlük için canlı skor uygulaması: NBA, EuroLeague ve EuroCup maçları gözünün önünde. Takip ettiğin ligleri sesle seçebilirsin.',
+        hard: 'Sayfa değişirken yeni sayfa daha görünmeden dokunulabilir oluyordu, yani yanlış maç açılabiliyordu. Geçiş bitene kadar dokunuşlar artık sayılmıyor.' },
+      en: { tag: 'Live basketball scores on your glasses', desc: 'A live score app for Meta Ray-Ban Display glasses: NBA, EuroLeague and EuroCup games right in front of your eyes. Pick the leagues you follow by voice.',
+        hard: 'While pages change, the next one could be tapped before it was visible, so the wrong game could open. Taps are now ignored until the change is finished.' } },
     { id: 'skorboard', kind: 'web', name: 'Skorboard', c: '#ffb020', x: 26, y: 54, tilt: 6,
       site: 'https://cankaragoz11.github.io/skorboard/', repo: 'skorboard', shot: 'skorboard',
       tags: ['JavaScript', 'Three.js', 'WebRTC', 'PWA'],
-      tr: { tag: 'Telefondan yönetilen basketbol skorbordu', desc: 'Sahada maçı telefondan yönet: oyun saati, hücum süresi, faul, mola ve oyuncu istatistikleri tek ekranda. Üçlükte 3D pota çıkar, seyirciler için ayrı ekran açılır. İnternetsiz de çalışır; hesap ve kurulum yok.' },
-      en: { tag: 'A basketball scoreboard you run from your phone', desc: 'Run a game from the sideline: game clock, shot clock, fouls, timeouts and player stats on one screen. Threes play a 3D hoop, and the crowd gets a screen of its own. Works offline, with no account and nothing to install.' } },
+      tr: { tag: 'Telefondan yönetilen basketbol skorbordu', desc: 'Sahada maçı telefondan yönet: oyun saati, hücum süresi, faul, mola ve oyuncu istatistikleri tek ekranda. Üçlükte 3D pota çıkar, seyirciler için ayrı ekran açılır. İnternetsiz de çalışır; hesap ve kurulum yok.',
+        hard: 'Seyirci ekranını sunucu olmadan ikinci bir cihaza bağlamak gerekiyordu. İki cihaz birbirinin karekodunu okuyor, sonra skor doğrudan aralarında gidiyor.' },
+      en: { tag: 'A basketball scoreboard you run from your phone', desc: 'Run a game from the sideline: game clock, shot clock, fouls, timeouts and player stats on one screen. Threes play a 3D hoop, and the crowd gets a screen of its own. Works offline, with no account and nothing to install.',
+        hard: 'The crowd screen had to reach a second device without a server. The two devices read each other\'s QR code, and then the score travels straight between them.' } },
   ];
 
   // favourites come first: on the phone shelf, in the list and with the arrow keys
@@ -842,7 +884,7 @@ button { font: inherit; color: inherit; }
       hintKeys: '<kbd>←</kbd> <kbd>→</kbd> seç · <kbd>Enter</kbd> tak · <kbd>Esc</kbd> çıkar',
       hintTouch: 'Bir kartuşa dokun, Piko taksın.',
       seen: (n, t) => '<b>' + n + '</b>/' + t + ' oynandı',
-      site: 'Siteye git', dl: 'İndir', code: 'Kodu gör', eject: 'Çıkar', mockNote: 'Temsilî görünüm',
+      hard: 'Zor kısmı', site: 'Siteye git', dl: 'İndir', code: 'Kodu gör', eject: 'Çıkar', mockNote: 'Temsilî görünüm',
       prev: 'Önceki proje', next: 'Sonraki proje', close: 'Kartuşu çıkar',
       shotAlt: p => p.name + ' sitesinin ana sayfası',
       credit: 'Oda görseli yapay zekâ ile üretildi · Piko kodla çizildi',
@@ -852,7 +894,7 @@ button { font: inherit; color: inherit; }
       aBody: 'Bu odadaki her kartuş gerçek bir proje: çoğunun canlı sitesi var, hepsinin kodu GitHub\'da açık. Piko\'ya tak, bak, beğendiysen bir yıldız bırak.',
       aNow: 'Şu an: Meta Ray-Ban Display gözlükler için uygulamalar yapıyorum: canlı basketbol skorları ve kravat düğümü dersleri.',
       fProjects: 'açık proje', fSites: 'canlı site', fLangs: 'Windows uygulaması',
-      aList: 'Tüm projeler', lTitle: 'Tüm projeler', lFilter: 'Türe göre göster',
+      aList: 'Tüm projeler', aCalm: 'Animasyonları azalt', lTitle: 'Tüm projeler', lFilter: 'Türe göre göster',
       kinds: { all: 'Tümü', web: 'Web', win: 'Windows', glasses: 'Gözlük', hw: 'Donanım' },
       lLede: 'Oyun oynamadan hepsine bakmak istersen: isme tıklarsan Piko o kartuşu takar.',
       aCredit: 'Oda görseli Higgsfield ile yapay zekâya çizdirildi. Piko, kartuşlar ve sesler tarayıcıda kodla üretiliyor.',
@@ -882,7 +924,7 @@ button { font: inherit; color: inherit; }
       hintKeys: '<kbd>←</kbd> <kbd>→</kbd> pick · <kbd>Enter</kbd> insert · <kbd>Esc</kbd> eject',
       hintTouch: 'Tap a cartridge and Piko will plug it in.',
       seen: (n, t) => '<b>' + n + '</b>/' + t + ' played',
-      site: 'Open site', dl: 'Download', code: 'View code', eject: 'Eject', mockNote: 'Illustration',
+      hard: 'The hard part', site: 'Open site', dl: 'Download', code: 'View code', eject: 'Eject', mockNote: 'Illustration',
       prev: 'Previous project', next: 'Next project', close: 'Eject cartridge',
       shotAlt: p => 'Home page of ' + p.name,
       credit: 'Room picture made with AI · Piko drawn in code',
@@ -892,7 +934,7 @@ button { font: inherit; color: inherit; }
       aBody: 'Every cartridge in this room is a real project. Most have a live site and all of the code is on GitHub. Plug one into Piko, have a look, and leave a star if you like it.',
       aNow: 'Now: building apps for Meta Ray-Ban Display glasses: live basketball scores and tie-knot lessons.',
       fProjects: 'public projects', fSites: 'live sites', fLangs: 'Windows apps',
-      aList: 'All projects', lTitle: 'All projects', lFilter: 'Show by kind',
+      aList: 'All projects', aCalm: 'Reduce motion', lTitle: 'All projects', lFilter: 'Show by kind',
       kinds: { all: 'All', web: 'Web', win: 'Windows', glasses: 'Glasses', hw: 'Hardware' },
       lLede: 'Want to skip the game? Here they all are. Click a name and Piko plugs that cartridge in.',
       aCredit: 'The room picture was drawn by AI with Higgsfield. Piko, the cartridges and the sounds are made in code, in your browser.',
@@ -906,7 +948,9 @@ button { font: inherit; color: inherit; }
   let lang = store.get('piko-lang') === 'tr' ? 'tr' : 'en';   // English unless the visitor switched to Turkish
   let muted = store.get('piko-mute') === '1';
   const seen = new Set((store.get('piko-seen') || '').split(',').filter(id => PROJECTS.some(p => p.id === id)));
-  const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sysCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // reduced motion: the visitor's own choice here, otherwise the system setting
+  let rm = store.get('piko-calm') ? store.get('piko-calm') === '1' : sysCalm.matches;
   const coarse = window.matchMedia('(hover: none)').matches;
 
   const $ = id => document.getElementById(id);
@@ -1236,6 +1280,7 @@ button { font: inherit; color: inherit; }
     $('pTitle').textContent = p.name;
     $('pTag').textContent = p[lang].tag;
     $('pDesc').textContent = p[lang].desc;
+    $('pHardT').textContent = l.hard; $('pHard').textContent = p[lang].hard;
     $('pTags').innerHTML = p.tags.map(t => '<li>' + txt(t) + '</li>').join('');
     const acts = [];
     if (p.site) acts.push('<a class="btn btn--main" href="' + p.site + '" target="_blank" rel="noopener">' + l.site + ' ↗</a>');
@@ -1369,9 +1414,9 @@ button { font: inherit; color: inherit; }
     }
     g.restore();
   }
-  let skyLast = 0;
+  let skyLast = 0, skyRaf = 0;
   function skyLoop(t) {
-    requestAnimationFrame(skyLoop);
+    skyRaf = requestAnimationFrame(skyLoop);
     if (t - skyLast < 33 || modalOpen()) return;   // 30 fps is plenty for weather
     const k = Math.min(3, (t - skyLast) / 33); skyLast = t;
     for (const d of drops) { d.y += d.v * k * (wx === 'rain' ? 9 : .9); if (d.y > 385) { d.y = 75; d.x = 70 + Math.random() * 265; } }
@@ -1511,7 +1556,7 @@ button { font: inherit; color: inherit; }
     $('fSitesN').textContent = PROJECTS.filter(p => p.site).length;
     $('fLangsN').textContent = PROJECTS.filter(p => p.dl).length;
     labelSpots(); gameText();
-    ['aTitle', 'aLede', 'aBody', 'aNow', 'fProjects', 'fSites', 'fLangs', 'aList', 'lTitle', 'lLede', 'aCredit'].forEach(k => { $(k).textContent = l[k]; });
+    ['aTitle', 'aLede', 'aBody', 'aNow', 'fProjects', 'fSites', 'fLangs', 'aList', 'aCalm', 'lTitle', 'lLede', 'aCredit'].forEach(k => { $(k).textContent = l[k]; });
     $('aClose').setAttribute('aria-label', lang === 'tr' ? 'Kapat' : 'Close'); $('lClose').setAttribute('aria-label', lang === 'tr' ? 'Kapat' : 'Close');
     labelCarts(); layout(); applyMute(); renderList();
     if (lastSay) say(lastSay.key, lastSay.p);
@@ -1527,6 +1572,15 @@ button { font: inherit; color: inherit; }
     lang = b.dataset.lang; store.set('piko-lang', lang); applyLang();
   }));
   $('mute').addEventListener('click', () => { muted = !muted; store.set('piko-mute', muted ? '1' : '0'); applyMute(); if (!muted) sfx.select(); });
+
+  function applyCalm() {
+    root.classList.toggle('calm', rm);
+    $('calm').setAttribute('aria-pressed', String(rm));
+    cancelAnimationFrame(skyRaf);
+    if (rm) drawSky(0); else skyRaf = requestAnimationFrame(skyLoop);
+  }
+  $('calm').addEventListener('click', () => { rm = !rm; store.set('piko-calm', rm ? '1' : '0'); applyCalm(); });
+  sysCalm.addEventListener('change', () => { if (!store.get('piko-calm')) { rm = sysCalm.matches; applyCalm(); } });
 
   // ---------- keyboard ----------
   document.addEventListener('keydown', e => {
@@ -1559,8 +1613,7 @@ button { font: inherit; color: inherit; }
   $('sceneBg').style.setProperty('--room', 'url("' + bg.src + '")'); scene.classList.toggle('is-noel', noel);
   window.addEventListener('resize', layout);
   if (document.fonts) document.fonts.ready.then(layout);   // the measured text is wider or narrower once the fonts arrive
-  applyLang(); setNight(night); dress();
-  if (rm) drawSky(0); else requestAnimationFrame(skyLoop);
+  applyLang(); setNight(night); dress(); applyCalm();
   say(narrow ? 'introNarrow' : 'intro'); activity();
   if (!rm) { piko.classList.add('wave'); setTimeout(() => piko.classList.remove('wave'), 1700); }
   const start = PROJECTS.findIndex(p => '#' + p.id === location.hash);
